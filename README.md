@@ -1,6 +1,6 @@
 # Sauce Games hub
 
-The free hub for Sauce Games: web games and experiments, cooked up in the open. Every game gets its own page with an inline player (with fullscreen), who made it, build stats (tokens used, build time, tools) and a Markdown write-up, "the ramble".
+The hub for Sauce Games: experiments using fully agentic workflows. Every game gets its own page with an inline player (with fullscreen), who made it, build stats (tokens used, build time, tools) and a Markdown write-up, "the ramble".
 
 The site is a static Vite + React + TypeScript app styled with Tailwind v4. Games are hosted elsewhere (GitHub Pages, Cloudflare Pages, etc.) and embedded via iframes; this repo is purely the storefront. Pages use hash URLs (`#/game/<id>`) so deep links work on any static host.
 
@@ -33,7 +33,7 @@ The build emits a fully static site to `dist/`. `vite.config.ts` sets `base: "./
      creator: "Your Name",
      creatorUrl: "https://…",             // optional
      tagline: "One short, punchy sentence about the game.",
-     status: "Prototype",                 // New | Prototype | Tiny Toy | WIP | Archived
+     status: "Prototype",                 // Prototype | Playable (no badge) | Tiny Toy | WIP | Archived
      thumbnail: "/games/my-new-game/thumb.png",
      playUrl: "https://yourname.github.io/my-new-game/",
      orientation: "portrait",             // portrait | landscape | responsive

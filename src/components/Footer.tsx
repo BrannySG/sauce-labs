@@ -6,7 +6,7 @@ export function Footer() {
           <span className="font-display font-semibold text-[var(--color-text)]">
             Sauce Games
           </span>{" "}
-          · free web games and experiments, cooked up in the open.
+          · experiments using fully agentic workflows.
         </p>
         <p>Everything here runs in your browser.</p>
       </div>
