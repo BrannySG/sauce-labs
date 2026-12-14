@@ -1,33 +1,21 @@
-import { useCallback, useState } from "react";
+import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
-import { GameGrid } from "./components/GameGrid";
-import { PlayOverlay } from "./components/PlayOverlay";
-import { games, type GameEntry } from "./data/games";
 import { useTheme } from "./hooks/useTheme";
+import { useRoute } from "./lib/router";
+import { GamePage } from "./pages/GamePage";
+import { HomePage } from "./pages/HomePage";
 
 export function App() {
-  const [activeGame, setActiveGame] = useState<GameEntry | null>(null);
   const { theme, toggleTheme } = useTheme();
-
-  const handlePlay = useCallback((game: GameEntry) => {
-    setActiveGame(game);
-  }, []);
-
-  const handleClose = useCallback(() => {
-    setActiveGame(null);
-  }, []);
+  const route = useRoute();
 
   return (
     <div className="flex min-h-dvh flex-col">
       <Header theme={theme} onToggleTheme={toggleTheme} />
-
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
-        <GameGrid games={games} onPlay={handlePlay} />
+      <main className="flex-1">
+        {route.name === "game" ? <GamePage key={route.id} id={route.id} /> : <HomePage />}
       </main>
-
-      {activeGame && (
-        <PlayOverlay game={activeGame} onClose={handleClose} />
-      )}
+      <Footer />
     </div>
   );
 }

@@ -13,12 +13,11 @@ function hashString(input: string): number {
 }
 
 const PALETTES: Array<[string, string]> = [
-  ["#ff5a1f", "#ffb347"],
-  ["#7c3aed", "#ec4899"],
-  ["#0ea5e9", "#22d3ee"],
-  ["#10b981", "#84cc16"],
-  ["#f59e0b", "#ef4444"],
-  ["#6366f1", "#a855f7"],
+  ["#e9321a", "#f0654a"],
+  ["#242320", "#4a4740"],
+  ["#c92812", "#f59e0b"],
+  ["#e9321a", "#242320"],
+  ["#a32010", "#e9321a"],
 ];
 
 export function ThumbnailFallback({ title, seed }: ThumbnailFallbackProps) {

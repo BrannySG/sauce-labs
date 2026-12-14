@@ -1,80 +1,86 @@
-import { useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import type { GameEntry } from "../data/games";
+import { gameHref } from "../lib/router";
+import { formatTokens, resolveAsset } from "../lib/format";
 import { ThumbnailFallback } from "./ThumbnailFallback";
+import { StatusPill } from "./StatusPill";
+import { ClockIcon, MultiplayerIcon, PlayIcon, TokenIcon } from "./icons";
 
-interface GameCardProps {
-  game: GameEntry;
-  onPlay: (game: GameEntry) => void;
-}
-
-function resolveAsset(path: string): string {
-  if (!path) return path;
-  if (/^(https?:)?\/\//i.test(path)) return path;
-  const base = import.meta.env.BASE_URL ?? "/";
-  const trimmed = path.startsWith("/") ? path.slice(1) : path;
-  return `${base}${trimmed}`;
-}
-
-export function GameCard({ game, onPlay }: GameCardProps) {
-  const [thumbFailed, setThumbFailed] = useState(false);
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      onPlay(game);
-    }
-  };
-
+export function GameThumb({ game, className = "" }: { game: GameEntry; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed || !game.thumbnail) {
+    return <ThumbnailFallback title={game.title} seed={game.id} />;
+  }
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={() => onPlay(game)}
-      onKeyDown={handleKeyDown}
-      aria-label={`Play ${game.title} by ${game.creator}`}
-      className="group flex cursor-pointer flex-col outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-sauce-400)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-canvas)] rounded-2xl"
-    >
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-2)] transition-all duration-200 ease-out group-hover:-translate-y-0.5 group-hover:border-[var(--color-border-strong)] group-hover:shadow-md">
-        {thumbFailed || !game.thumbnail ? (
-          <ThumbnailFallback title={game.title} seed={game.id} />
-        ) : (
-          <img
-            src={resolveAsset(game.thumbnail)}
-            alt=""
-            loading="lazy"
-            onError={() => setThumbFailed(true)}
-            className="h-full w-full object-cover"
-          />
-        )}
-
-        {game.multiplayer && (
-          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-white shadow-sm ring-1 ring-white/15 backdrop-blur-sm">
-            <MultiplayerIcon />
-            Multiplayer
-          </span>
-        )}
-      </div>
-
-      <p className="mt-3 px-1 text-sm">
-        <span className="font-medium text-[var(--color-text)]">
-          {game.title}
-        </span>
-        <span className="text-[var(--color-muted)]"> · {game.creator}</span>
-      </p>
-    </div>
+    <img
+      src={resolveAsset(game.thumbnail)}
+      alt=""
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className={`h-full w-full object-cover ${className}`}
+    />
   );
 }
 
-function MultiplayerIcon() {
+export function GameCard({ game }: { game: GameEntry }) {
+  const hasStats = game.tokensUsed != null || Boolean(game.buildTime);
+
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      className="h-3 w-3"
-      aria-hidden="true"
+    <a
+      href={gameHref(game.id)}
+      aria-label={`${game.title} by ${game.creator}`}
+      className="group flex flex-col rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-sauce-500)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-canvas)]"
     >
-      <path d="M7 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM14.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1.615 16.428a1.224 1.224 0 0 1-.569-1.175 6.002 6.002 0 0 1 11.908 0c.058.467-.172.92-.57 1.174A9.953 9.953 0 0 1 7 18a9.953 9.953 0 0 1-5.385-1.572ZM14.5 16h-.106c.07-.297.088-.611.048-.933a7.47 7.47 0 0 0-1.588-3.755 4.502 4.502 0 0 1 5.874 2.636.818.818 0 0 1-.36.98A7.465 7.465 0 0 1 14.5 16Z" />
-    </svg>
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border-2 border-[var(--color-charcoal)] bg-[var(--color-surface-2)] transition-all duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_6px_0_0_var(--color-charcoal)] dark:border-black dark:group-hover:shadow-[0_6px_0_0_#000]">
+        <GameThumb game={game} className="transition-transform duration-300 ease-out group-hover:scale-[1.03]" />
+
+        <div className="absolute left-2.5 top-2.5 flex gap-1.5">
+          <StatusPill status={game.status} className="shadow-sm" />
+          {game.multiplayer && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+              <MultiplayerIcon />
+              Multiplayer
+            </span>
+          )}
+        </div>
+
+        <span className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition duration-200 group-hover:bg-black/25 group-hover:opacity-100">
+          <span className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--color-charcoal)] bg-[var(--color-sauce-500)] px-4 py-2 font-display text-sm font-semibold text-white shadow-[0_3px_0_0_var(--color-charcoal)]">
+            <PlayIcon className="h-4 w-4" />
+            Play
+          </span>
+        </span>
+      </div>
+
+      <div className="mt-3 px-1">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="truncate font-display text-lg font-semibold leading-tight">
+            {game.title}
+          </h3>
+          <span className="flex-shrink-0 text-sm text-[var(--color-muted)]">
+            {game.creator}
+          </span>
+        </div>
+        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[var(--color-muted)]">
+          {game.tagline}
+        </p>
+        {hasStats && (
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-[var(--color-text)]/80">
+            {game.tokensUsed != null && (
+              <span className="inline-flex items-center gap-1">
+                <TokenIcon className="h-3.5 w-3.5 text-[var(--color-sauce-500)]" />
+                {formatTokens(game.tokensUsed)} tokens
+              </span>
+            )}
+            {game.buildTime && (
+              <span className="inline-flex items-center gap-1">
+                <ClockIcon className="h-3.5 w-3.5 text-[var(--color-sauce-500)]" />
+                {game.buildTime}
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+    </a>
   );
 }
