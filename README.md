@@ -1,8 +1,8 @@
-# Sauce Labs
+# Sauce Games hub
 
-A lightweight public gallery for playable web experiments made by the Sauce Games team. Browse a card, click a card, play immediately.
+The free hub for Sauce Games: web games and experiments, cooked up in the open. Every game gets its own page with an inline player (with fullscreen), who made it, build stats (tokens used, build time, tools) and a Markdown write-up, "the ramble".
 
-The site is a static Vite + React + TypeScript app styled with Tailwind v4. Games are hosted elsewhere (typically GitHub Pages) and embedded via iframes; Sauce Labs is purely the storefront.
+The site is a static Vite + React + TypeScript app styled with Tailwind v4. Games are hosted elsewhere (GitHub Pages, Cloudflare Pages, etc.) and embedded via iframes; this repo is purely the storefront. Pages use hash URLs (`#/game/<id>`) so deep links work on any static host.
 
 ## Quick start
 
@@ -24,37 +24,39 @@ The build emits a fully static site to `dist/`. `vite.config.ts` sets `base: "./
 
 ## Adding a game
 
-All games are listed in [`src/data/games.ts`](src/data/games.ts). To add one:
-
-1. Append a new `GameEntry` to the `games` array:
+1. Add a `GameEntry` to the array in [`src/data/games.ts`](src/data/games.ts):
 
    ```ts
    {
-     id: "my-new-game",
+     id: "my-new-game",                    // also the page URL: #/game/my-new-game
      title: "My New Game",
      creator: "Your Name",
+     creatorUrl: "https://…",             // optional
      tagline: "One short, punchy sentence about the game.",
      status: "Prototype",                 // New | Prototype | Tiny Toy | WIP | Archived
      thumbnail: "/games/my-new-game/thumb.png",
      playUrl: "https://yourname.github.io/my-new-game/",
      orientation: "portrait",             // portrait | landscape | responsive
      aspectRatio: "3 / 2",                // optional CSS aspect-ratio override
-     recommendedDevice: "Any",            // optional
-     updatedAt: "2026-05-27"              // optional
+     recommendedDevice: "Any",            // optional: Any | Desktop | Mobile
+     updatedAt: "2026-12-14",             // optional; newest games sort first
+
+     // Build stats, all optional:
+     tokensUsed: 2_400_000,               // shown as "2.4M"
+     buildTime: "3 evenings",             // free text
+     builtWith: ["Claude Code", "Phaser"],
+     controls: "WASD to move, Space to jump",
+     sourceUrl: "https://github.com/…",
    }
    ```
 
-   The play overlay sizes the iframe container to fit the viewport using
-   the orientation default (16/9 for landscape, 9/16 for portrait). The
-   optional `aspectRatio` is the one knob to reach for if a game's UI
-   doesn't fit that default — for example if you see empty bands on the
-   sides or internal scrollbars in the embedded game. In fullscreen the
-   container drops its aspect/width constraints so the game gets the
-   whole screen.
+   Build stats show on the card and in the game page's side panel whenever they're filled in; the home page also totals `tokensUsed` across all games.
 
-2. Drop a 1200×675 (16:9) thumbnail at `public/games/<id>/thumb.png` (or `.svg`, `.jpg`, `.webp`). If the file is missing the card automatically falls back to a generated gradient with the game's initials, so nothing breaks.
+2. Drop a 1200×675 (16:9) thumbnail at `public/games/<id>/thumb.png` (or `.svg`, `.jpg`, `.webp`). It doubles as the preview image on the game page before you press Play. If it's missing, a generated gradient with the game's initials is used.
 
-3. That's it — `npm run dev` will hot-reload the grid.
+3. Optional but encouraged: write the ramble. Copy [`src/content/games/_template.md`](src/content/games/_template.md) to `src/content/games/<id>.md` and write whatever you like in Markdown. It appears on the game page under "The ramble".
+
+The player sizes the iframe from the orientation (16:9 for landscape, 9:16 for portrait, fill for responsive). Reach for `aspectRatio` if a game shows empty bands or internal scrollbars. Fullscreen uses the browser's Fullscreen API and falls back to an in-page full-viewport mode where that isn't available (e.g. iPhone Safari).
 
 ### Orientation guide
 
@@ -93,36 +95,10 @@ Alongside the storefront, this repo now hosts the first pass at a lightweight in
 
 Run the API (`cd api && npm i && npm run db:local && npm run dev`) then the demo (`cd games/clicker-demo && npm i && npm run dev`) to try it locally. See each folder's README for details.
 
-## What's deliberately not in V1
+## Brand
 
-Per the spec, this build skips: accounts, ratings, comments, leaderboards, a CMS, a database, and any backend logic. The game list is edited by hand in `src/data/games.ts`. Shareable URL state (`?game=...`), status filtering, and latest sorting are also deferred and easy to add later.
+Brand assets live in `public/brand/` and are web-sized exports of the Sauce Games brand pack v1 (controller icon, horizontal logo, social image). Palette: sauce red `#E9321A`, charcoal `#242320`, warm cream `#FDF7E2`. Display font: Fredoka; body: Inter.
 
-## Project layout
+## What's deliberately not here
 
-```
-sauce-labs/
-  public/
-    favicon.svg
-    games/
-      vibe-tetris/thumb.svg
-  src/
-    components/
-      Header.tsx
-      GameCard.tsx
-      GameGrid.tsx
-      PlayOverlay.tsx
-      StatusPill.tsx
-      ThumbnailFallback.tsx
-    data/
-      games.ts
-    App.tsx
-    main.tsx
-    styles.css
-    vite-env.d.ts
-  index.html
-  package.json
-  tsconfig.json
-  tsconfig.app.json
-  tsconfig.node.json
-  vite.config.ts
-```
+No accounts, ratings, comments or CMS. The game list is edited by hand in `src/data/games.ts` and write-ups are Markdown files in the repo.

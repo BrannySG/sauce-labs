@@ -25,7 +25,27 @@ export interface GameEntry {
   /** Marks games that can only be played with others (shows a Multiplayer tag). */
   multiplayer?: boolean;
   updatedAt?: string;
+
+  // ---- Build stats (all optional; shown on cards and the game page) ----
+
+  /** Total AI tokens spent building the game, e.g. 2_400_000. */
+  tokensUsed?: number;
+  /** Free text, e.g. "6 hours", "2 evenings", "a weekend". */
+  buildTime?: string;
+  /** Tools / models / engines, e.g. ["Claude Code", "Phaser", "Vite"]. */
+  builtWith?: string[];
+  /** Short controls hint shown next to the player, e.g. "WASD to move, Space to jump". */
+  controls?: string;
+  /** Optional link for the creator's name (portfolio, X, itch, GitHub…). */
+  creatorUrl?: string;
+  /** Optional source code link. */
+  sourceUrl?: string;
 }
+
+/**
+ * The long-form write-up for each game lives in
+ * `src/content/games/<id>.md` — see `src/data/notes.ts`.
+ */
 
 const gameEntries: GameEntry[] = [
   {
