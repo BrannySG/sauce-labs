@@ -20,7 +20,7 @@ export function GamePage({ id }: { id: string }) {
   useEffect(() => {
     document.title = game ? `${game.title} by ${game.creator} · Sauce Games` : "Not found · Sauce Games";
     return () => {
-      document.title = "Sauce Games · Games & experiments, cooked up in the open";
+      document.title = "Sauce Games · Experiments using fully agentic workflows";
     };
   }, [game]);
 
