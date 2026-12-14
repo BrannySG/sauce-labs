@@ -3,6 +3,7 @@ import type { GameEntry } from "../data/games";
 import { gameHref } from "../lib/router";
 import { formatTokens, resolveAsset } from "../lib/format";
 import { ThumbnailFallback } from "./ThumbnailFallback";
+import { formatPlays } from "../lib/analytics";
 import { StatusPill } from "./StatusPill";
 import { ClockIcon, MultiplayerIcon, PlayIcon, TokenIcon } from "./icons";
 
@@ -22,8 +23,8 @@ export function GameThumb({ game, className = "" }: { game: GameEntry; className
   );
 }
 
-export function GameCard({ game }: { game: GameEntry }) {
-  const hasStats = game.tokensUsed != null || Boolean(game.buildTime);
+export function GameCard({ game, plays }: { game: GameEntry; plays?: number }) {
+  const hasStats = game.tokensUsed != null || Boolean(game.buildTime) || Boolean(plays);
 
   return (
     <a
@@ -66,6 +67,12 @@ export function GameCard({ game }: { game: GameEntry }) {
         </p>
         {hasStats && (
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-[var(--color-text)]/80">
+            {Boolean(plays) && (
+              <span className="inline-flex items-center gap-1">
+                <PlayIcon className="h-3 w-3 text-[var(--color-sauce-500)]" />
+                {formatPlays(plays!)}
+              </span>
+            )}
             {game.tokensUsed != null && (
               <span className="inline-flex items-center gap-1">
                 <TokenIcon className="h-3.5 w-3.5 text-[var(--color-sauce-500)]" />

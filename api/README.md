@@ -37,8 +37,11 @@ Store an analytics event.
 }
 ```
 
+### `POST /api/v1/plays` / `GET /api/v1/plays`
+Hub play counter. The hub posts `{ "gameId": "tileria", "source": "hub" }` when someone presses Play (repeat presses by the same visitor within 5 minutes count once). `GET` returns public totals: `{ "plays": { "tileria": 12, ... } }` (cached 60s). Visitors are identified only by a salted hash of IP + user-agent + UTC day.
+
 ### `GET /api/v1/admin/*` (optional, disabled unless `ADMIN_TOKEN` is set)
-`recent-scores`, `recent-events`, `stats?gameId=clicker-demo`. Authenticate with `Authorization: Bearer <token>` or `?token=<token>`. `stats` answers the V1 analytics questions: games played, unique sessions, avg play time, scores submitted, avg score, leaderboard views, and builds seen.
+`recent-scores`, `recent-events`, `stats?gameId=clicker-demo`, `plays?days=30` (per-game play totals + daily series; powers the hub's private `#/stats` page). Authenticate with `Authorization: Bearer <token>` or `?token=<token>`. `stats` answers the V1 analytics questions: games played, unique sessions, avg play time, scores submitted, avg score, leaderboard views, and builds seen.
 
 ## Validation & safety (V1)
 - Server-side validation on every request (`src/validate.ts`): score is a finite, non-negative integer ≤ 1e9; `playerName` 1–24 chars with control chars stripped; `metadata` must be an object ≤ 2 KB serialized; ids ≤ 64 chars.

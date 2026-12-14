@@ -7,6 +7,7 @@ import { games, type GameEntry } from "../data/games";
 import { getNotesHtml } from "../data/notes";
 import { formatDate, formatTokens } from "../lib/format";
 import { homeHref } from "../lib/router";
+import { formatPlays, usePlayCounts } from "../lib/analytics";
 
 const DEVICE_LABEL: Record<NonNullable<GameEntry["recommendedDevice"]>, string> = {
   Any: "Desktop & mobile",
@@ -16,6 +17,7 @@ const DEVICE_LABEL: Record<NonNullable<GameEntry["recommendedDevice"]>, string> 
 
 export function GamePage({ id }: { id: string }) {
   const game = games.find((entry) => entry.id === id);
+  const plays = usePlayCounts();
 
   useEffect(() => {
     document.title = game ? `${game.title} by ${game.creator} · Sauce Games` : "Not found · Sauce Games";
@@ -28,7 +30,6 @@ export function GamePage({ id }: { id: string }) {
 
   const notesHtml = getNotesHtml(game.id);
   const more = games.filter((entry) => entry.id !== game.id).slice(0, 3);
-
   return (
     <div className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8" style={{ animation: "sauce-fade-in 200ms ease-out" }}>
       <a
@@ -83,7 +84,7 @@ export function GamePage({ id }: { id: string }) {
           <h2 className="mb-6 font-display text-2xl font-bold">More from the kitchen</h2>
           <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((entry) => (
-              <GameCard key={entry.id} game={entry} />
+              <GameCard key={entry.id} game={entry} plays={plays?.[entry.id]} />
             ))}
           </div>
         </section>
@@ -109,6 +110,7 @@ function CreatorName({ game }: { game: GameEntry }) {
 }
 
 function FactsCard({ game }: { game: GameEntry }) {
+  const plays = usePlayCounts()?.[game.id];
   const hasBuildStats = game.tokensUsed != null || Boolean(game.buildTime);
 
   return (
@@ -130,6 +132,7 @@ function FactsCard({ game }: { game: GameEntry }) {
           <CreatorName game={game} />
         </Fact>
         <Fact label="Status">{game.status}</Fact>
+        {Boolean(plays) && <Fact label="Played">{formatPlays(plays!)}</Fact>}
         {game.recommendedDevice && <Fact label="Plays best on">{DEVICE_LABEL[game.recommendedDevice]}</Fact>}
         {game.multiplayer && <Fact label="Players">Multiplayer</Fact>}
         {game.updatedAt && <Fact label="Updated">{formatDate(game.updatedAt)}</Fact>}

@@ -95,6 +95,12 @@ Alongside the storefront, this repo now hosts the first pass at a lightweight in
 
 Run the API (`cd api && npm i && npm run db:local && npm run dev`) then the demo (`cd games/clicker-demo && npm i && npm run dev`) to try it locally. See each folder's README for details.
 
+## Analytics
+
+- **Play counter:** pressing Play on a game page posts to the Sauce API (`api/`, `POST /api/v1/plays`). Totals show on cards and game pages. The private breakdown lives at `#/stats` (not linked anywhere; asks for the API's `ADMIN_TOKEN`).
+- **GoatCounter:** set `GOATCOUNTER_CODE` in [`src/lib/analytics.ts`](src/lib/analytics.ts) to turn on privacy-friendly page-view analytics. Each hash route counts as a page, and each Play is also sent as an event.
+- Local dev talks to `http://localhost:8787` (`cd api && npm run dev`); override with `VITE_SAUCE_API`.
+
 ## Brand
 
 Brand assets live in `public/brand/` and are web-sized exports of the Sauce Games brand pack v1 (controller icon, horizontal logo, social image). Palette: sauce red `#E9321A`, charcoal `#242320`, warm cream `#FDF7E2`. Display font: Fredoka; body: Inter.
