@@ -4,9 +4,12 @@
 //   POST /api/v1/scores
 //   GET  /api/v1/leaderboards/:gameId/:boardId?limit=10
 //   POST /api/v1/events
+//   POST /api/v1/plays              (hub play counter)
+//   GET  /api/v1/plays              (public play totals)
 //   GET  /api/v1/admin/recent-scores   (token-guarded, optional)
 //   GET  /api/v1/admin/recent-events   (token-guarded, optional)
 //   GET  /api/v1/admin/stats           (token-guarded, optional)
+//   GET  /api/v1/admin/plays           (token-guarded, optional)
 //
 // The Worker is intentionally dependency-free: a tiny hand-rolled matcher
 // dispatches the handful of routes below.
@@ -21,6 +24,7 @@ import {
   serializeScore,
 } from "./db";
 import { saltedHash } from "./hash";
+import { playStats, playTotals, recordPlay } from "./plays";
 import {
   clampLimit,
   validateEventName,
@@ -86,6 +90,17 @@ async function route(
 
   if (method === "POST" && path === "/api/v1/events") {
     return handleTrackEvent(request, env);
+  }
+
+  if (method === "POST" && path === "/api/v1/plays") {
+    const result = await recordPlay(env.DB, request, await readJson(request), env.HASH_SALT ?? "dev-salt");
+    return json({ ok: true, ...result }, 201);
+  }
+
+  if (method === "GET" && path === "/api/v1/plays") {
+    const response = json({ ok: true, plays: await playTotals(env.DB) });
+    response.headers.set("Cache-Control", "public, max-age=60");
+    return response;
   }
 
   // GET /api/v1/leaderboards/:gameId/:boardId
@@ -213,6 +228,10 @@ async function handleAdmin(request: Request, env: Env, path: string): Promise<Re
        FROM analytics_events ORDER BY id DESC LIMIT 50`,
     ).all();
     return json({ ok: true, events: results });
+  }
+
+  if (path === "/api/v1/admin/plays") {
+    return json({ ok: true, ...(await playStats(env.DB, url.searchParams.get("days"))) });
   }
 
   if (path === "/api/v1/admin/stats") {

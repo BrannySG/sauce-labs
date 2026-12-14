@@ -5,11 +5,12 @@ import { useEffect, useState } from "react";
  * Cloudflare alike without any server-side rewrite rules, so every game
  * page is a shareable deep link.
  */
-export type Route = { name: "home" } | { name: "game"; id: string };
+export type Route = { name: "home" } | { name: "game"; id: string } | { name: "stats" };
 
 function parse(hash: string): Route {
   const match = hash.match(/^#\/game\/([^/?#]+)/);
   if (match) return { name: "game", id: decodeURIComponent(match[1]) };
+  if (/^#\/stats\/?$/.test(hash)) return { name: "stats" };
   return { name: "home" };
 }
 

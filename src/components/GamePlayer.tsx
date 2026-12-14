@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { GameEntry } from "../data/games";
 import { GameThumb } from "./GameCard";
+import { trackPlay } from "../lib/analytics";
 import { CloseIcon, ExternalIcon, FullscreenIcon, PlayIcon, RestartIcon } from "./icons";
 
 // Tallest the inline player gets, so the toolbar stays on screen.
@@ -43,6 +44,11 @@ export function GamePlayer({ game }: { game: GameEntry }) {
   const [frameKey, setFrameKey] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const isFull = nativeFull || pseudoFull;
+
+  // Count a play the first time the game is started on this page.
+  useEffect(() => {
+    if (playing) trackPlay(game.id);
+  }, [playing, game.id]);
 
   // Reset when navigating between games.
   useEffect(() => {

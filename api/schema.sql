@@ -64,3 +64,17 @@ CREATE INDEX IF NOT EXISTS idx_events_session
 INSERT OR IGNORE INTO games (game_id, name) VALUES ('clicker-demo', 'Clicker Demo');
 INSERT OR IGNORE INTO leaderboard_configs (game_id, board_id, sort_direction, display_name)
   VALUES ('clicker-demo', 'main', 'desc', 'Top Clickers');
+
+-- Hub play counter: one row each time someone presses Play on the Sauce
+-- Games hub. `visitor_hash` is a salted hash of IP + user-agent + UTC day,
+-- so it can count unique daily players without storing anything personal
+-- (and can't be linked across days).
+CREATE TABLE IF NOT EXISTS plays (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  game_id       TEXT NOT NULL,
+  visitor_hash  TEXT,
+  source        TEXT,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_plays_game_time ON plays (game_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_plays_time ON plays (created_at);
