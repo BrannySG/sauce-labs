@@ -50,6 +50,20 @@ export interface GameEntry {
 
 const gameEntries: GameEntry[] = [
   {
+    id: "rolling-factory",
+    title: "Rolling Factory",
+    creator: "Alykia",
+    tagline: "Build the machine, refine the stones — place Refiners, Enlargers, Redirectors and Duplicators as stones tumble down a cave, and tap them for bonus coins.",
+    status: "WIP",
+    thumbnail: "/games/rolling-factory/thumb.jpg",
+    playUrl: "https://alykia.github.io/rolling-factory/",
+    orientation: "portrait",
+    recommendedDevice: "Any",
+    updatedAt: "2026-12-14",
+    controls: "Tap moving stones for coins, BUILD to place components",
+    sourceUrl: "https://github.com/alykia/rolling-factory",
+  },
+  {
     id: "merge-your-towers",
     title: "Merge Your Towers",
     creator: "Branny",
