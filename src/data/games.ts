@@ -29,9 +29,15 @@ export interface GameEntry {
 
   // ---- Build stats (all optional; shown on cards and the game page) ----
 
-  /** Total AI tokens spent building the game, e.g. 2_400_000. */
+  /**
+   * Total AI tokens spent building the game, e.g. 2_400_000: input + output +
+   * cache writes, as measured by the Sauce Games dev tracker (`devtrack.mjs hub`).
+   */
   tokensUsed?: number;
-  /** Free text, e.g. "6 hours", "2 evenings", "a weekend". */
+  /**
+   * Human dev time, e.g. "12.5 hours": time spent prompting, measured from the
+   * session logs by the Sauce Games dev tracker (`devtrack.mjs hub`), not calendar days.
+   */
   buildTime?: string;
   /** Tools / models / engines, e.g. ["Claude Code", "Phaser", "Vite"]. */
   builtWith?: string[];
@@ -88,7 +94,8 @@ const gameEntries: GameEntry[] = [
     orientation: "landscape",
     recommendedDevice: "Desktop",
     updatedAt: "2026-12-14",
-    buildTime: "6 days",
+    buildTime: "12.5 hours",
+    tokensUsed: 32_900_000,
     builtWith: ["Claude Code", "Three.js (WebGPU)", "Rapier", "Blender"],
     controls: "WASD to move, mouse to look, left click to pick up and deposit, Tab for upgrades",
   },
@@ -103,7 +110,8 @@ const gameEntries: GameEntry[] = [
     orientation: "portrait",
     recommendedDevice: "Mobile",
     updatedAt: "2026-12-14",
-    buildTime: "1 day",
+    buildTime: "2.5 hours",
+    tokensUsed: 4_000_000,
     builtWith: ["Claude Code", "Codex", "Three.js", "Blender"],
     controls: "Tap LAUNCH, then tap again in the gold zone",
   },
