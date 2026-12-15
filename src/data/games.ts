@@ -297,14 +297,13 @@ const gameEntries: GameEntry[] = [
     tagline: "Build a tiny burglar, dress them up, throw them about and line up your crew, ready for the big heist.",
     status: "WIP",
     thumbnail: "/games/little-burglars/thumb.jpg",
-    playUrl: "https://brannysg.github.io/little-burglars/",
+    playUrl: "https://little-burglars.branny.workers.dev/",
     orientation: "responsive",
     recommendedDevice: "Any",
     updatedAt: "2026-12-15",
     tokensUsed: 930_000,
     builtWith: ["Codex", "Three.js", "Blender"],
     controls: "Tap parts to wear them, drag to turn, drag the burglar to throw",
-    sourceUrl: "https://github.com/BrannySG/little-burglars",
   },
 ];
 
