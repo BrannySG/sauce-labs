@@ -290,6 +290,22 @@ const gameEntries: GameEntry[] = [
     recommendedDevice: "Mobile",
     updatedAt: "2026-06-02",
   },
+  {
+    id: "little-burglars",
+    title: "Little Burglars",
+    creator: "Branny",
+    tagline: "Build a tiny burglar, dress them up, throw them about and line up your crew, ready for the big heist.",
+    status: "WIP",
+    thumbnail: "/games/little-burglars/thumb.jpg",
+    playUrl: "https://brannysg.github.io/little-burglars/",
+    orientation: "responsive",
+    recommendedDevice: "Any",
+    updatedAt: "2026-12-15",
+    tokensUsed: 930_000,
+    builtWith: ["Codex", "Three.js", "Blender"],
+    controls: "Tap parts to wear them, drag to turn, drag the burglar to throw",
+    sourceUrl: "https://github.com/BrannySG/little-burglars",
+  },
 ];
 
 /** Newest games first; same-day entries keep later additions ahead. */
