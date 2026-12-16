@@ -302,7 +302,7 @@ const gameEntries: GameEntry[] = [
     recommendedDevice: "Any",
     updatedAt: "2026-12-15",
     buildTime: "8 hours",
-    tokensUsed: 33_900_000,
+    tokensUsed: 34_500_000,
     builtWith: ["Codex", "Three.js", "Blender"],
     controls: "Tap parts to wear them, drag to turn, drag the burglar to throw",
   },
