@@ -77,6 +77,7 @@ export function GameCard({ game, plays }: { game: GameEntry; plays?: number }) {
               <span className="inline-flex items-center gap-1">
                 <TokenIcon className="h-3.5 w-3.5 text-[var(--color-sauce-500)]" />
                 {formatTokens(game.tokensUsed)} tokens
+                {game.tokensWithCache != null && ` (${formatTokens(game.tokensWithCache)} with cache)`}
               </span>
             )}
             {game.buildTime && (

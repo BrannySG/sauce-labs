@@ -122,6 +122,9 @@ function FactsCard({ game }: { game: GameEntry }) {
             label="Tokens used"
             value={game.tokensUsed != null ? formatTokens(game.tokensUsed) : "–"}
             title={game.tokensUsed != null ? `${game.tokensUsed.toLocaleString()} tokens` : undefined}
+            note={
+              game.tokensWithCache != null ? `${formatTokens(game.tokensWithCache)} with cache` : undefined
+            }
           />
           <BigStat icon={<ClockIcon className="h-4 w-4" />} label="Build time" value={game.buildTime ?? "–"} />
         </div>
@@ -164,7 +167,19 @@ function FactsCard({ game }: { game: GameEntry }) {
   );
 }
 
-function BigStat({ icon, label, value, title }: { icon: ReactNode; label: string; value: string; title?: string }) {
+function BigStat({
+  icon,
+  label,
+  value,
+  title,
+  note,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  title?: string;
+  note?: string;
+}) {
   return (
     <div className="px-5 py-4" title={title}>
       <p className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/85">
@@ -172,6 +187,7 @@ function BigStat({ icon, label, value, title }: { icon: ReactNode; label: string
         {label}
       </p>
       <p className="mt-1 font-display text-2xl font-bold leading-tight">{value}</p>
+      {note && <p className="mt-1 text-xs font-medium">{note}</p>}
     </div>
   );
 }
