@@ -43,6 +43,7 @@ The build emits a fully static site to `dist/`. `vite.config.ts` sets `base: "./
 
      // Build stats, all optional:
      tokensUsed: 2_400_000,               // shown as "2.4M"
+     tokensWithCache: 60_000_000,         // the same plus cache reads
      buildTime: "3 evenings",             // free text
      builtWith: ["Claude Code", "Phaser"],
      controls: "WASD to move, Space to jump",

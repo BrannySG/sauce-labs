@@ -35,6 +35,11 @@ export interface GameEntry {
    */
   tokensUsed?: number;
   /**
+   * The same total plus cache reads: the conversation so far, re-read from cache
+   * on every model call. Much larger than `tokensUsed`; shown next to it.
+   */
+  tokensWithCache?: number;
+  /**
    * Human dev time, e.g. "12.5 hours": time spent prompting, measured from the
    * session logs by the Sauce Games dev tracker (`devtrack.mjs hub`), not calendar days.
    */
@@ -110,6 +115,7 @@ const gameEntries: GameEntry[] = [
     updatedAt: "2026-12-14",
     buildTime: "13.5 hours",
     tokensUsed: 35_400_000,
+    tokensWithCache: 1_630_000_000,
     builtWith: ["Claude Code", "Three.js (WebGPU)", "Rapier", "Blender"],
     controls: "WASD to move, mouse to look, left click to pick up and deposit, Tab for upgrades",
   },
@@ -124,8 +130,9 @@ const gameEntries: GameEntry[] = [
     orientation: "portrait",
     recommendedDevice: "Mobile",
     updatedAt: "2026-12-14",
-    buildTime: "18 hours",
-    tokensUsed: 41_400_000,
+    buildTime: "18.5 hours",
+    tokensUsed: 42_200_000,
+    tokensWithCache: 1_470_000_000,
     builtWith: ["Claude Code", "Codex", "Three.js", "Blender"],
     controls: "Tap LAUNCH, then tap again in the gold zone",
   },
@@ -301,8 +308,9 @@ const gameEntries: GameEntry[] = [
     orientation: "responsive",
     recommendedDevice: "Any",
     updatedAt: "2026-12-15",
-    buildTime: "23 hours",
-    tokensUsed: 132_100_000,
+    buildTime: "24.5 hours",
+    tokensUsed: 138_300_000,
+    tokensWithCache: 3_890_000_000,
     builtWith: ["Codex", "Three.js", "Blender"],
     controls: "Tap parts to wear them, drag to turn, drag the burglar to throw",
   },

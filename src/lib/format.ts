@@ -7,9 +7,9 @@ export function resolveAsset(path: string): string {
   return `${base}${trimmed}`;
 }
 
-/** 1234 -> "1.2K", 3400000 -> "3.4M". */
+/** 1234 -> "1.2K", 3400000 -> "3.4M", 3660000000 -> "3.66B". */
 export function formatTokens(tokens: number): string {
-  if (tokens >= 1_000_000_000) return `${trim(tokens / 1_000_000_000)}B`;
+  if (tokens >= 1_000_000_000) return `${(tokens / 1_000_000_000).toFixed(2).replace(/\.?0+$/, "")}B`;
   if (tokens >= 1_000_000) return `${trim(tokens / 1_000_000)}M`;
   if (tokens >= 1_000) return `${trim(tokens / 1_000)}K`;
   return String(tokens);
