@@ -314,6 +314,20 @@ const gameEntries: GameEntry[] = [
     builtWith: ["Codex", "Three.js", "Blender"],
     controls: "Tap parts to wear them, drag to turn, drag the burglar to throw",
   },
+  {
+    id: "snipe-all-animals",
+    title: "Snipe All Animals",
+    creator: "Branny",
+    tagline: "Line up a moving fox, roll for a bigger catch and earn a longer shot into the valley.",
+    status: "Prototype",
+    thumbnail: "/games/snipe-all-animals/thumb.png",
+    playUrl: "https://snipe-all-animals.pages.dev/",
+    orientation: "portrait",
+    recommendedDevice: "Mobile",
+    updatedAt: "2026-12-22",
+    builtWith: ["Codex", "Three.js", "Vite"],
+    controls: "Drag to aim, slide to zoom and tap Fire when the reticle turns green. Hold Fire and drag for one-thumb shots.",
+  },
 ];
 
 /** Newest games first; same-day entries keep later additions ahead. */
