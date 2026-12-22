@@ -316,7 +316,7 @@ const gameEntries: GameEntry[] = [
   },
   {
     id: "snipe-all-animals",
-    title: "Snipe All Animals",
+    title: "Snipe All Animals Astra",
     creator: "Branny",
     tagline: "Line up a moving fox, roll for a bigger catch and earn a longer shot into the valley.",
     status: "Prototype",
@@ -327,6 +327,23 @@ const gameEntries: GameEntry[] = [
     updatedAt: "2026-12-22",
     builtWith: ["Codex", "Three.js", "Vite"],
     controls: "Drag to aim, slide to zoom and tap Fire when the reticle turns green. Hold Fire and drag for one-thumb shots.",
+  },
+  {
+    id: "snipe-all-animals-claude",
+    title: "Snipe All Animals Claude",
+    creator: "Branny",
+    tagline: "Zoom down a canyon of roaming animals, fire, and ride the bullet while the dice set your luck.",
+    status: "Prototype",
+    thumbnail: "/games/snipe-all-animals-claude/thumb.png",
+    playUrl: "https://snipe-all-animals-claude.pages.dev/",
+    orientation: "portrait",
+    recommendedDevice: "Mobile",
+    updatedAt: "2026-12-22",
+    buildTime: "51 minutes",
+    tokensUsed: 581_824,
+    tokensWithCache: 12_948_384,
+    builtWith: ["Claude Code", "Three.js", "Vite"],
+    controls: "Drag to look and slide to zoom. Hold Shoot, slide to line up, then let go. A quick tap fires when the ring is green.",
   },
 ];
 
