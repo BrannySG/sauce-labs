@@ -308,7 +308,7 @@ const gameEntries: GameEntry[] = [
     orientation: "responsive",
     recommendedDevice: "Any",
     updatedAt: "2026-12-15",
-    buildTime: "59 hours",
+    buildTime: "59.5 hours",
     tokensUsed: 235_400_000,
     tokensWithCache: 9_200_000_000,
     builtWith: ["Codex", "Three.js", "Blender"],
